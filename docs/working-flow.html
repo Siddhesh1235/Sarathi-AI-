@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarathi AI Working Flow</title>
+<meta name="claude:search" content="A working-flow diagram of the Sarathi AI citizen chatbot engine. It traces one WhatsApp or web message from the webhook through safety checks, language and intent detection, routing to lookups, grievances, surveys or knowledge-base answers, and back to the citizen. Below the diagram are step tables, the answer and grievance sub-flows, a traced example and the deployment view. Also called a pipeline chart, sequence overview or system flowchart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical diagram for the team and PCMC reviewers
+   IDEA a control-room schematic: one message travelling down a signal chain
+   PICTURE the full pipeline, spine of checks, router fanning to four handlers
+   COLOUR steel panels, black ink, white ground, alarm red only for the emergency path
+   TYPE Inter Tight 600 + Inter
+   LAYOUT title over the full-width schematic; stage table, sub-flows and example below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#0e1113,#eef1f3);--mute:light-dark(#4b555d,#a6b0b8);--panel:light-dark(#d5dbe0,#262c31);--card:light-dark(#ffffff,#1d2226);--line:light-dark(#0e1113,#c9d1d7);--red:light-dark(#d81f14,#ff5a4e);--redbg:light-dark(#fde5e3,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:14px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:68ch;color:var(--mute);margin:12px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.keys{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute)}
+.keys span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:16px;height:16px;border:1.5px solid var(--line);border-radius:3px;display:inline-block}
+.schem{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+#flow{display:block;width:100%;min-width:760px;max-width:1100px;margin:0 auto;height:auto;color:var(--line)}
+#flow text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+#flow .t{font:600 15px "Inter Tight",Inter,sans-serif}
+#flow .s{font-size:13px;fill:var(--mute)}
+#flow .lab{font-size:12.5px;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+#flow .red text{fill:var(--red)}
+.cap{max-width:1100px;margin:14px auto 0;font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid color-mix(in srgb,var(--line) 22%,transparent);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:1.5px solid var(--line)}
+td:first-child{font-weight:600;white-space:nowrap}
+code{font:13.5px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:var(--panel);padding:1px 5px;border-radius:3px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+.route{list-style:none;margin:0;padding:0;position:relative}
+.route li{position:relative;padding:0 0 18px 30px}
+.route li::before{content:"";position:absolute;left:6px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--line)}
+.route li::after{content:"";position:absolute;left:12px;top:21px;bottom:-5px;width:2px;background:var(--line)}
+.route li:last-child::after{display:none}
+.route li.fail::before{border-color:var(--red)}
+.route b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-weight:600}
+.route span{color:var(--mute);font-size:15px}
+.chat{background:var(--panel);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start}
+.msg{max-width:88%;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.msg.me{justify-self:end;background:light-dark(#dff5e1,#1f3a26)}
+.trace td:first-child{font-weight:500;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+.alt{background:var(--panel)}
+.alt code{background:var(--card)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}
+.toc a{color:var(--ink);text-underline-offset:3px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 22%,transparent)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+</style>
+</head>
+<body>
+<header class="band wrap">
+  <div class="head">
+    <div>
+      <h1>How a citizen message moves through Sarathi AI</h1>
+      <p class="lede">Every WhatsApp or web message takes the same path: checks first, then intent, then one of four handlers, then a logged reply. Transactions run as fixed workflows; the LLM only reads language and writes answers from approved sources.</p>
+    </div>
+    <div class="keys" aria-label="Legend">
+      <span><i class="sw" style="background:var(--card)"></i>Pipeline step</span>
+      <span><i class="sw" style="background:var(--panel)"></i>Handler or service</span>
+      <span><i class="sw" style="background:var(--redbg);border-color:var(--red)"></i>Emergency path</span>
+    </div>
+  </div>
+  <nav class="toc" aria-label="Sections"><a href="#steps">Steps</a><a href="#answer">Answer path</a><a href="#grievance">Grievance path</a><a href="#example">Traced example</a><a href="#runs">Where it runs</a></nav>
+</header>
+
+<section class="band schem">
+  <figure style="margin:0">
+    <div class="scroll"><svg id="flow" viewBox="0 0 1000 1200" role="img" aria-label="Message pipeline: webhook, media, safety, language, entities, global commands, active workflow, intent, router; router sends to lookups, grievance, survey and facility, or answer; each calls its services; results go through post-processing to an audited reply. Emergency messages leave at the safety step for helplines and a P1 operator ticket."></svg></div>
+    <figcaption class="cap">The spine on the left runs for every message. A message can leave early at three points on the right: an emergency, a global command, or an open workflow that skips intent detection. Code: <code>src/sarathi/conversation/orchestrator.py</code>.</figcaption>
+  </figure>
+</section>
+
+<section class="band wrap" id="steps">
+  <h2>What each step does</h2>
+  <table class="stack">
+    <thead><tr><th>Step</th><th>What happens</th><th>Code</th></tr></thead>
+    <tbody id="steprows"></tbody>
+  </table>
+</section>
+
+<section class="band alt">
+  <div class="wrap two">
+    <div id="answer">
+      <h2>Answer path: questions about services</h2>
+      <ol class="route">
+        <li><b>Office lookup</b><span>If the question names an area, reply with that ward office's address and hours from <code>data/gis/offices.yaml</code>.</span></li>
+        <li><b>Query rewrite</b><span>The last four turns turn "and the fees?" into a full question.</span></li>
+        <li><b>Hybrid retrieval</b><span>Vector search (Qdrant or local store) plus BM25 keywords over approved knowledge-base chunks.</span></li>
+        <li><b>Grounded answer</b><span>The LLM writes from the retrieved chunks only. With no LLM, the best passage is quoted and translated.</span></li>
+        <li><b>Verification</b><span>Every number must appear in the sources; an LLM fact-check scores grounding. Unverified answers are withheld.</span></li>
+        <li><b>Tool-calling agent</b><span>If RAG finds nothing, the agent tries its tools: search KB, track application, complaint status, tax and water dues, payments, find facilities.</span></li>
+        <li class="fail"><b>No answer</b><span>Say so honestly, offering "Talk to a person" and "Menu" buttons.</span></li>
+      </ol>
+      <p class="note"><code>rag/pipeline.py</code> · <code>governance/grounding.py</code> · <code>agents/agent.py</code></p>
+    </div>
+    <div id="grievance">
+      <h2>Grievance path: registering a complaint</h2>
+      <ol class="route">
+        <li><b>Description</b><span>Text, voice note (transcribed) or a photo; a photo gets vision triage.</span></li>
+        <li><b>Location</b><span>Shared pin or typed area; GIS maps it to ward, zone and ward office.</span></li>
+        <li><b>Triage</b><span>Category, department and priority P1 to P4 from <code>config/taxonomy/grievance_categories.yaml</code>; safety hazards become P1.</span></li>
+        <li><b>Duplicate check</b><span>Similar text within a geo radius and time window links to the master complaint and raises its priority.</span></li>
+        <li><b>Confirm and register</b><span>Citizen confirms; a ticket ID is created and sent to GMS (sandbox in dev).</span></li>
+        <li><b>SLA escalation</b><span>A sweep every 15 minutes escalates overdue tickets up the matrix.</span></li>
+        <li><b>Closure and survey</b><span>A GMS status update closes the ticket and triggers a feedback survey.</span></li>
+      </ol>
+      <p class="note"><code>grievance/service.py</code> · <code>gis/service.py</code> · <code>vision/service.py</code></p>
+    </div>
+  </div>
+</section>
+
+<section class="band wrap" id="example">
+  <h2>Traced example: a property tax question</h2>
+  <div class="two">
+    <div class="chat" aria-label="Chat transcript">
+      <div class="msg me">majhi property tax kiti ahe</div>
+      <div class="msg">कृपया तुमचा मालमत्ता क्रमांक (Property ID) पाठवा.</div>
+      <div class="msg me">Property ID</div>
+      <div class="msg">Dues, due date and a time-limited payment link from the property tax system.</div>
+    </div>
+    <div>
+      <table class="trace">
+        <tbody>
+          <tr><td>Safety</td><td>Clean, so the message continues</td></tr>
+          <tr><td>Language</td><td><code>mr</code>, Marathi typed in Roman script</td></tr>
+          <tr><td>Entities</td><td>No property ID found yet</td></tr>
+          <tr><td>Intent</td><td><code>property_tax</code></td></tr>
+          <tr><td>Handler</td><td><code>lookup_property_ask</code> opens a lookup workflow and asks for the ID</td></tr>
+          <tr><td>Next message</td><td>The open workflow takes it straight to the lookup, skipping intent detection</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The first reply and the trace values come from a real local run of <code>POST /api/v1/chat</code> in offline mode. The second reply shows what the lookup returns.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="runs">
+  <div class="wrap two">
+    <div>
+      <h2>Where it runs</h2>
+      <table class="stack">
+        <thead><tr><th>Part</th><th>Runs as</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Part">API</td><td data-l="Runs as">FastAPI container <code>sarathi-api</code>, stateless apart from sessions</td></tr>
+          <tr><td data-l="Part">Database</td><td data-l="Runs as">PostgreSQL: KB, grievances, surveys, audit and LLM call logs (SQLite in dev)</td></tr>
+          <tr><td data-l="Part">Vector DB</td><td data-l="Runs as">Self-hosted Qdrant, or the local store in dev</td></tr>
+          <tr><td data-l="Part">LLMs</td><td data-l="Runs as">Azure OpenAI, OpenAI, Gemini or Anthropic over HTTPS, PII redacted first, with fail-over</td></tr>
+          <tr><td data-l="Part">PCMC systems</td><td data-l="Runs as">GMS, property tax, water billing, payments via HTTP adapters; sandbox outside production</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h2>Side doors into the same engine</h2>
+      <table class="stack">
+        <thead><tr><th>Entry</th><th>Used by</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Entry">/api/v1/ai/*</td><td data-l="Used by">Other PCMC apps calling NLP, triage, OCR or translation directly</td></tr>
+          <tr><td data-l="Entry">/api/v1/analytics/*</td><td data-l="Used by">Dashboards: forecasts, SLA risk, hotspots, NPS</td></tr>
+          <tr><td data-l="Entry">/api/v1/governance/*</td><td data-l="Used by">Operators: handoff queue, LLM call log, audit</td></tr>
+          <tr><td data-l="Entry">MCP server</td><td data-l="Used by">AI assistants, read-only non-personal tools</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const steps=[
+ ["Webhook","Checks the HMAC signature, drops repeated message IDs, rate-limits each sender, replies 200 at once and works in the background.","api/routes/whatsapp.py"],
+ ["Media","Voice note to text, photo to vision triage, document to OCR, shared location to GIS.","voice/ · vision/"],
+ ["Safety","Moderation and prompt-injection guard. Emergency words skip everything: helpline numbers plus a P1 operator ticket.","governance/moderation.py"],
+ ["Language","Detects Marathi, Hindi or English in Devanagari or Roman script. Sticky per session; the citizen's own choice wins.","nlp/language.py"],
+ ["Entities and sentiment","Pulls out IDs, ward names and phone numbers. Repeated negative messages raise a handoff offer.","nlp/entities.py · nlp/sentiment.py"],
+ ["Global commands","Menu, cancel, change language and talk to a person work from anywhere in a conversation.","conversation/orchestrator.py"],
+ ["Active workflow","If a grievance, lookup, survey or facility search is open, the message fills its next slot.","conversation/session.py"],
+ ["Intent","Rules first, then embeddings, then the LLM if configured, using the last four turns for context.","nlp/intent.py"],
+ ["Router","Sends the intent to a lookup, grievance, survey, facility search or the answer path.","conversation/orchestrator.py"],
+ ["Post-process","Output moderation, source footer, and a human handoff offer if the citizen sounds frustrated.","conversation/orchestrator.py"],
+ ["Audit and reply","Stores the PII-redacted turn with intent, sources and grounding score, then sends the reply.","governance/audit.py · channels/whatsapp.py"]];
+document.getElementById("steprows").innerHTML=steps.map(s=>`<tr><td data-l="Step">${s[0]}</td><td data-l="What happens">${s[1]}</td><td data-l="Code"><code>${s[2]}</code></td></tr>`).join("");
+
+const svg=document.getElementById("flow");
+let o=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>`;
+const box=(x,y,w,h,t,subs,kind)=>{
+  const fill=kind==="red"?"var(--redbg)":kind==="panel"?"var(--panel)":"var(--card)";
+  const stroke=kind==="red"?"var(--red)":"currentColor";
+  let g=`<g${kind==="red"?' class="red"':""}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.5"${kind==="dash"?' stroke-dasharray="5 4"':""}/>`;
+  g+=`<text class="t" x="${x+14}" y="${y+23}">${t}</text>`;
+  subs.forEach((s,i)=>{g+=`<text class="s" x="${x+14}" y="${y+42+i*17}">${s}</text>`});
+  return g+"</g>";
+};
+const ln=(x1,y1,x2,y2,red,dash)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${red?"var(--red)":"currentColor"}" stroke-width="1.6"${dash?' stroke-dasharray="5 4"':""}${red!==null?` marker-end="url(#${red?"arR":"ar"})"`:""}/>`;
+const lab=(x,y,t,a)=>`<text class="lab" x="${x}" y="${y}" text-anchor="${a||"middle"}">${t}</text>`;
+
+const spine=[
+ ["Citizen message","WhatsApp or web chat: text, voice, photo, location"],
+ ["Webhook","signature check · de-duplicate · rate limit"],
+ ["Media normalisation","voice → text · photo → vision · doc → OCR"],
+ ["Safety and moderation","abuse warning · prompt injection blocked"],
+ ["Language detection","Marathi · Hindi · English, any script"],
+ ["Entities and sentiment","IDs, ward, phone · frustration streak"],
+ ["Global commands","menu · cancel · language · talk to a person"],
+ ["Open workflow?","grievance, lookup, survey or facility in progress"],
+ ["Intent classifier","rules → embeddings → LLM"],
+ ["Router","picks one handler for the intent"]];
+const X=40,W=360,CX=220,H=56,STEP=78,Y0=20;
+spine.forEach((s,i)=>{const y=Y0+i*STEP;o+=box(X,y,W,H,s[0],[s[1]]);if(i<spine.length-1)o+=ln(CX,y+H,CX,y+STEP-1,false)});
+const ry=i=>Y0+i*STEP;
+// exits on the right
+o+=ln(X+W,ry(3)+28,518,ry(3)+28,true)+lab(459,ry(3)+20,"emergency");
+o+=box(520,ry(3)-6,440,68,"Emergency fast path",["helpline numbers to the citizen","P1 ticket to the operator queue"],"red");
+o+=ln(X+W,ry(6)+28,518,ry(6)+28,false)+lab(459,ry(6)+20,"command");
+o+=box(520,ry(6),440,H,"Menu, cancel or human handoff",["handoff sends an AI summary to the operator"],"panel");
+o+=ln(X+W,ry(7)+28,518,ry(7)+28,false)+lab(459,ry(7)+20,"yes");
+o+=box(520,ry(7),440,H,"Continue the open workflow",["next slot question, no intent needed"],"panel");
+o+=ln(940,ry(7)+H,940,786,null,true)+lab(928,706,"skips intent","end");
+o+=lab(232,ry(7)+H+16,"no","start");
+// router bus to handlers
+const HY=820,HX=[30,270,510,750],HW=220,BUS=790;
+o+=`<line x1="${CX}" y1="${ry(9)+H}" x2="${CX}" y2="${BUS}" stroke="currentColor" stroke-width="1.6"/>`;
+o+=`<line x1="140" y1="${BUS}" x2="940" y2="${BUS}" stroke="currentColor" stroke-width="1.6"/>`;
+const hand=[
+ ["Lookups",["property tax · water bill","application · payment"]],
+ ["Grievance",["photo or text → location","→ triage → ticket"]],
+ ["Survey and facility",["NPS or CSAT score","nearest office or facility"]],
+ ["Answer",["office info → RAG","→ agent → human button"]]];
+const svc=[
+ ["PCMC systems","GMS · tax · water · payment"],
+ ["Grievance AI + GIS","duplicates · SLA · ward"],
+ ["GIS + analytics","wards · facilities · NPS"],
+ ["Knowledge + LLM","Qdrant · BM25 · fail-over"]];
+const SY=940,PY=1040,RY=1124;
+HX.forEach((x,i)=>{
+  const cx=x+HW/2;
+  o+=ln(cx,BUS,cx,HY-1,false);
+  o+=box(x,HY,HW,76,hand[i][0],hand[i][1],"panel");
+  o+=ln(cx,HY+76,cx,SY-1,false);
+  o+=box(x,SY,HW,H,svc[i][0],[svc[i][1]],"dash");
+  o+=`<line x1="${cx}" y1="${SY+H}" x2="${cx}" y2="1016" stroke="currentColor" stroke-width="1.6"/>`;
+});
+o+=`<line x1="140" y1="1016" x2="860" y2="1016" stroke="currentColor" stroke-width="1.6"/>`+ln(500,1016,500,PY-1,false)+lab(512,1032,"result","start");
+o+=box(270,PY,460,H,"Post-process",["output moderation · source footer · handoff offer"]);
+o+=ln(500,PY+H,500,RY-1,false);
+o+=box(270,RY,460,H,"Audit log and reply",["PII-redacted turn saved · message sent"]);
+svg.innerHTML=o;
+}
+</script>
+</body>

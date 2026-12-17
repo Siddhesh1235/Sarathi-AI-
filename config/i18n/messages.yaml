@@ -1,0 +1,268 @@
+# Human-reviewed system messages (RFP 5.4.9). Placeholders use {name}.
+# WhatsApp limits: button title <= 20 chars, list row title <= 24 chars, row description <= 72 chars.
+welcome:
+  mr: "नमस्कार 🙏 मी *सारथी AI*, पिंपरी चिंचवड महानगरपालिकेचा अधिकृत सहाय्यक. मी तुम्हाला कशी मदत करू?"
+  en: "Namaskar 🙏 I am *Sarathi AI*, the official assistant of Pimpri Chinchwad Municipal Corporation. How can I help you?"
+  hi: "नमस्कार 🙏 मैं *सारथी AI*, पिंपरी चिंचवड महानगरपालिका का आधिकारिक सहायक हूँ। मैं आपकी कैसे मदद करूँ?"
+menu_button:
+  mr: "सेवा निवडा"
+  en: "Choose service"
+  hi: "सेवा चुनें"
+menu_body:
+  mr: "खालील सेवांमधून निवडा किंवा तुमचा प्रश्न थेट टाइप करा / व्हॉइस नोट पाठवा."
+  en: "Choose a service below, or simply type your question / send a voice note."
+  hi: "नीचे से सेवा चुनें, या अपना प्रश्न सीधे टाइप करें / वॉइस नोट भेजें।"
+menu.grievance_register:
+  mr: "तक्रार नोंदवा|कचरा, पाणी, रस्ते, पथदिवे इ."
+  en: "Register complaint|Garbage, water, roads, street lights…"
+  hi: "शिकायत दर्ज करें|कचरा, पानी, सड़क, स्ट्रीट लाइट…"
+menu.grievance_status:
+  mr: "तक्रारीची स्थिती|नोंदवलेल्या तक्रारीचा मागोवा"
+  en: "Complaint status|Track a registered complaint"
+  hi: "शिकायत की स्थिति|दर्ज शिकायत ट्रैक करें"
+menu.application_status:
+  mr: "अर्ज / दाखला स्थिती|जन्म, मृत्यू, विवाह, परवाने"
+  en: "Application status|Birth, death, marriage, licences"
+  hi: "आवेदन स्थिति|जन्म, मृत्यु, विवाह, लाइसेंस"
+menu.property_tax:
+  mr: "मालमत्ता कर|थकबाकी पहा व ऑनलाइन भरा"
+  en: "Property tax|View dues and pay online"
+  hi: "संपत्ति कर|बकाया देखें और ऑनलाइन भरें"
+menu.water_bill:
+  mr: "पाणीपट्टी|पाणी बिल पहा व भरा"
+  en: "Water bill|View and pay water bill"
+  hi: "पानी बिल|पानी बिल देखें और भरें"
+menu.service_info:
+  mr: "सेवा माहिती|कागदपत्रे, प्रक्रिया, कालमर्यादा"
+  en: "Service information|Documents, process, timelines"
+  hi: "सेवा जानकारी|दस्तावेज़, प्रक्रिया, समयसीमा"
+menu.facility_locator:
+  mr: "जवळच्या सुविधा|उद्याने, रुग्णालये, शाळा, BRT"
+  en: "Nearby facilities|Gardens, hospitals, schools, BRT"
+  hi: "नज़दीकी सुविधाएँ|उद्यान, अस्पताल, स्कूल, BRT"
+menu.office_info:
+  mr: "कार्यालय माहिती|क्षेत्रीय कार्यालये, वेळ, संपर्क"
+  en: "Office information|Ward offices, timings, contacts"
+  hi: "कार्यालय जानकारी|क्षेत्रीय कार्यालय, समय, संपर्क"
+menu.survey_feedback:
+  mr: "अभिप्राय द्या|सेवांबद्दल तुमचे मत"
+  en: "Give feedback|Your opinion on services"
+  hi: "प्रतिक्रिया दें|सेवाओं पर आपकी राय"
+menu.human_agent:
+  mr: "अधिकाऱ्याशी बोला|प्रत्यक्ष ऑपरेटरशी संपर्क"
+  en: "Talk to an operator|Connect to a PCMC operator"
+  hi: "ऑपरेटर से बात करें|PCMC ऑपरेटर से जुड़ें"
+
+btn.yes: {mr: "होय", en: "Yes", hi: "हाँ"}
+btn.no: {mr: "नाही", en: "No", hi: "नहीं"}
+btn.skip: {mr: "वगळा", en: "Skip", hi: "छोड़ें"}
+btn.cancel: {mr: "रद्द करा", en: "Cancel", hi: "रद्द करें"}
+btn.menu: {mr: "मुख्य मेनू", en: "Main menu", hi: "मुख्य मेनू"}
+btn.human: {mr: "अधिकाऱ्याशी बोला", en: "Talk to operator", hi: "ऑपरेटर से बात"}
+btn.new_complaint: {mr: "नवीन तक्रार", en: "New complaint", hi: "नई शिकायत"}
+
+ask_application_number:
+  mr: "कृपया तुमचा अर्ज क्रमांक पाठवा (उदा. BRN/2026/001234)."
+  en: "Please send your application number (e.g. BRN/2026/001234)."
+  hi: "कृपया अपना आवेदन क्रमांक भेजें (उदा. BRN/2026/001234)।"
+application_status_result:
+  mr: "📄 *अर्ज {number}*\nसेवा: {service}\nस्थिती: *{status}*\nशेवटचा बदल: {updated}\n{remarks}"
+  en: "📄 *Application {number}*\nService: {service}\nStatus: *{status}*\nLast updated: {updated}\n{remarks}"
+  hi: "📄 *आवेदन {number}*\nसेवा: {service}\nस्थिति: *{status}*\nअंतिम अपडेट: {updated}\n{remarks}"
+application_not_found:
+  mr: "क्षमस्व, अर्ज क्रमांक {number} सापडला नाही. कृपया क्रमांक तपासून पुन्हा पाठवा."
+  en: "Sorry, application {number} was not found. Please check the number and send it again."
+  hi: "क्षमा करें, आवेदन {number} नहीं मिला। कृपया क्रमांक जाँचकर दोबारा भेजें।"
+
+grievance_ask_description:
+  mr: "📝 कृपया तुमची तक्रार थोडक्यात लिहा, किंवा व्हॉइस नोट / फोटो पाठवा."
+  en: "📝 Please describe your complaint briefly, or send a voice note / photo."
+  hi: "📝 कृपया अपनी शिकायत संक्षेप में लिखें, या वॉइस नोट / फोटो भेजें।"
+grievance_ask_location:
+  mr: "📍 समस्येचे ठिकाण कळवा: WhatsApp मधून *Location* शेअर करा किंवा परिसर/खूण (landmark) लिहा."
+  en: "📍 Where is the problem? Share your *Location* on WhatsApp or type the area/landmark."
+  hi: "📍 समस्या कहाँ है? WhatsApp पर *Location* शेयर करें या क्षेत्र/लैंडमार्क लिखें।"
+grievance_ask_photo:
+  mr: "📷 समस्येचा फोटो असल्यास पाठवा (तक्रार लवकर सोडवण्यास मदत होते), अन्यथा 'वगळा' दाबा."
+  en: "📷 Send a photo of the problem if you have one (helps faster resolution), or tap 'Skip'."
+  hi: "📷 समस्या की फोटो हो तो भेजें (जल्दी समाधान में मदद), वरना 'छोड़ें' दबाएँ।"
+grievance_confirm:
+  mr: "कृपया तपासा:\n• प्रकार: *{category}*\n• विभाग: {department}\n• ठिकाण: {location}\n• तपशील: {summary}\n\nतक्रार नोंदवू का?"
+  en: "Please confirm:\n• Type: *{category}*\n• Department: {department}\n• Location: {location}\n• Details: {summary}\n\nShall I register it?"
+  hi: "कृपया पुष्टि करें:\n• प्रकार: *{category}*\n• विभाग: {department}\n• स्थान: {location}\n• विवरण: {summary}\n\nक्या शिकायत दर्ज करूँ?"
+grievance_registered:
+  mr: "✅ तुमची तक्रार नोंदवली गेली आहे.\nतक्रार क्रमांक: *{id}*\nविभाग: {department}\nअपेक्षित कालावधी: {sla}\nप्रगतीची माहिती तुम्हाला WhatsApp वर मिळेल."
+  en: "✅ Your complaint is registered.\nComplaint ID: *{id}*\nDepartment: {department}\nExpected resolution: {sla}\nYou will receive updates on WhatsApp."
+  hi: "✅ आपकी शिकायत दर्ज हो गई है।\nशिकायत क्रमांक: *{id}*\nविभाग: {department}\nअपेक्षित समय: {sla}\nअपडेट आपको WhatsApp पर मिलेंगे।"
+grievance_duplicate:
+  mr: "ℹ️ याच ठिकाणी अशीच तक्रार *{id}* आधीच नोंदवलेली आहे (स्थिती: {status}). तुमची तक्रार त्याला जोडली आहे, त्यामुळे प्राधान्य वाढेल."
+  en: "ℹ️ A similar complaint *{id}* is already registered at this location (status: {status}). Yours has been linked to it, which raises its priority."
+  hi: "ℹ️ इसी स्थान पर ऐसी ही शिकायत *{id}* पहले से दर्ज है (स्थिति: {status})। आपकी शिकायत उससे जोड़ दी गई है, जिससे प्राथमिकता बढ़ेगी।"
+grievance_ask_id:
+  mr: "कृपया तक्रार क्रमांक पाठवा (उदा. PCMC-GRV-2026-000123)."
+  en: "Please send the complaint ID (e.g. PCMC-GRV-2026-000123)."
+  hi: "कृपया शिकायत क्रमांक भेजें (उदा. PCMC-GRV-2026-000123)।"
+grievance_status_result:
+  mr: "🧾 *{id}*\nप्रकार: {category}\nस्थिती: *{status}*\nविभाग: {department}\nनोंद: {created}\n{eta}"
+  en: "🧾 *{id}*\nType: {category}\nStatus: *{status}*\nDepartment: {department}\nRegistered: {created}\n{eta}"
+  hi: "🧾 *{id}*\nप्रकार: {category}\nस्थिति: *{status}*\nविभाग: {department}\nदर्ज: {created}\n{eta}"
+grievance_not_found:
+  mr: "क्षमस्व, तक्रार क्रमांक {id} सापडला नाही."
+  en: "Sorry, complaint {id} was not found."
+  hi: "क्षमा करें, शिकायत {id} नहीं मिली।"
+grievance_cancelled:
+  mr: "ठीक आहे, तक्रार नोंदवली नाही."
+  en: "Okay, the complaint was not registered."
+  hi: "ठीक है, शिकायत दर्ज नहीं की गई।"
+
+ask_property_id:
+  mr: "कृपया तुमचा मालमत्ता क्रमांक (Property ID) पाठवा."
+  en: "Please send your Property ID."
+  hi: "कृपया अपना संपत्ति क्रमांक (Property ID) भेजें।"
+property_dues:
+  mr: "🏠 *मालमत्ता {id}*\nमालक: {owner}\nथकबाकी: *₹{amount}*\nदेय तारीख: {due_date}"
+  en: "🏠 *Property {id}*\nOwner: {owner}\nOutstanding: *₹{amount}*\nDue date: {due_date}"
+  hi: "🏠 *संपत्ति {id}*\nमालिक: {owner}\nबकाया: *₹{amount}*\nदेय तिथि: {due_date}"
+ask_connection_number:
+  mr: "कृपया तुमचा पाणी जोडणी / ग्राहक क्रमांक पाठवा."
+  en: "Please send your water connection / consumer number."
+  hi: "कृपया अपना पानी कनेक्शन / उपभोक्ता क्रमांक भेजें।"
+water_dues:
+  mr: "🚰 *जोडणी {id}*\nथकबाकी: *₹{amount}*\nबिल कालावधी: {period}\nदेय तारीख: {due_date}"
+  en: "🚰 *Connection {id}*\nOutstanding: *₹{amount}*\nBill period: {period}\nDue date: {due_date}"
+  hi: "🚰 *कनेक्शन {id}*\nबकाया: *₹{amount}*\nबिल अवधि: {period}\nदेय तिथि: {due_date}"
+payment_link:
+  mr: "💳 सुरक्षित पेमेंट लिंक (वैध {minutes} मिनिटे):\n{url}\nपेमेंटनंतर डिजिटल पावती WhatsApp वर मिळेल. OTP कोणालाही सांगू नका."
+  en: "💳 Secure payment link (valid {minutes} minutes):\n{url}\nYou will receive a digital receipt on WhatsApp after payment. Never share your OTP."
+  hi: "💳 सुरक्षित भुगतान लिंक ({minutes} मिनट मान्य):\n{url}\nभुगतान के बाद डिजिटल रसीद WhatsApp पर मिलेगी। OTP किसी को न बताएं।"
+no_dues:
+  mr: "✅ कोणतीही थकबाकी नाही. धन्यवाद!"
+  en: "✅ No outstanding dues. Thank you!"
+  hi: "✅ कोई बकाया नहीं है। धन्यवाद!"
+record_not_found:
+  mr: "क्षमस्व, {id} साठी माहिती सापडली नाही. कृपया क्रमांक तपासा."
+  en: "Sorry, no record found for {id}. Please check the number."
+  hi: "क्षमा करें, {id} के लिए जानकारी नहीं मिली। कृपया क्रमांक जाँचें।"
+ask_transaction_id:
+  mr: "कृपया व्यवहार क्रमांक (Transaction ID) पाठवा."
+  en: "Please send the Transaction ID."
+  hi: "कृपया लेनदेन क्रमांक (Transaction ID) भेजें।"
+payment_status_result:
+  mr: "💳 व्यवहार {id}: *{status}*\nरक्कम: ₹{amount}\nदिनांक: {date}\n{receipt}"
+  en: "💳 Transaction {id}: *{status}*\nAmount: ₹{amount}\nDate: {date}\n{receipt}"
+  hi: "💳 लेनदेन {id}: *{status}*\nराशि: ₹{amount}\nदिनांक: {date}\n{receipt}"
+
+facility_ask_location:
+  mr: "📍 जवळच्या सुविधा शोधण्यासाठी तुमचे *Location* शेअर करा किंवा परिसराचे नाव लिहा."
+  en: "📍 Share your *Location* or type your area name to find nearby facilities."
+  hi: "📍 नज़दीकी सुविधाएँ खोजने के लिए अपना *Location* शेयर करें या क्षेत्र का नाम लिखें।"
+facility_results:
+  mr: "जवळच्या सुविधा:\n{items}"
+  en: "Nearby facilities:\n{items}"
+  hi: "नज़दीकी सुविधाएँ:\n{items}"
+facility_none:
+  mr: "क्षमस्व, या प्रकारची सुविधा जवळ सापडली नाही."
+  en: "Sorry, no such facility was found nearby."
+  hi: "क्षमा करें, इस प्रकार की सुविधा पास में नहीं मिली।"
+
+survey_ask_score:
+  mr: "⭐ 0 ते 10 पैकी, तुम्ही PCMC च्या सेवांची शिफारस इतरांना किती कराल? (फक्त अंक पाठवा)"
+  en: "⭐ On a scale of 0 to 10, how likely are you to recommend PCMC services to others? (send a number)"
+  hi: "⭐ 0 से 10 के पैमाने पर, आप PCMC सेवाओं की सिफारिश दूसरों को कितनी करेंगे? (केवल अंक भेजें)"
+survey_invalid_score:
+  mr: "कृपया 0 ते 10 मधील अंक पाठवा."
+  en: "Please send a number between 0 and 10."
+  hi: "कृपया 0 से 10 के बीच अंक भेजें।"
+survey_ask_comment:
+  mr: "धन्यवाद! सुधारणा किंवा सूचना असल्यास लिहा (किंवा 'वगळा')."
+  en: "Thank you! Any suggestion for improvement? (or tap 'Skip')"
+  hi: "धन्यवाद! सुधार के लिए कोई सुझाव? (या 'छोड़ें' दबाएँ)"
+survey_thanks:
+  mr: "🙏 तुमच्या अभिप्रायाबद्दल धन्यवाद. यामुळे PCMC सेवा अधिक चांगल्या होण्यास मदत होईल."
+  en: "🙏 Thank you for your feedback. It helps PCMC improve its services."
+  hi: "🙏 आपकी प्रतिक्रिया के लिए धन्यवाद। इससे PCMC सेवाएँ बेहतर होंगी।"
+post_grievance_survey:
+  mr: "तुमची तक्रार *{id}* सोडवली गेली आहे. सेवेबद्दल तुम्ही किती समाधानी आहात? (1-5)"
+  en: "Your complaint *{id}* has been resolved. How satisfied are you with the service? (1-5)"
+  hi: "आपकी शिकायत *{id}* का समाधान हो गया है। आप सेवा से कितने संतुष्ट हैं? (1-5)"
+
+handoff_created:
+  mr: "👤 तुमची विनंती PCMC ऑपरेटरकडे पाठवली आहे (संदर्भ: {ref}). कार्यालयीन वेळेत लवकरच संपर्क होईल."
+  en: "👤 Your request has been sent to a PCMC operator (ref: {ref}). They will respond shortly during office hours."
+  hi: "👤 आपका अनुरोध PCMC ऑपरेटर को भेज दिया गया है (संदर्भ: {ref})। कार्यालय समय में जल्द संपर्क होगा।"
+offer_human:
+  mr: "माफ करा, तुम्हाला त्रास होत आहे असे दिसते. तुम्हाला अधिकाऱ्याशी बोलायचे आहे का?"
+  en: "Sorry for the trouble. Would you like to talk to a PCMC operator?"
+  hi: "असुविधा के लिए खेद है। क्या आप PCMC ऑपरेटर से बात करना चाहेंगे?"
+emergency:
+  mr: "🚨 *तात्काळ मदतीसाठी कृपया आत्ताच कॉल करा:*\nआपत्कालीन: {national_emergency}\nअग्निशमन: {fire}\nरुग्णवाहिका: {ambulance}\nपोलीस: {police}\nमानसिक आरोग्य (Tele-MANAS): {tele_manas_mental_health}\nतुमचा संदेश PCMC अधिकाऱ्यांना प्राधान्याने पाठवला आहे."
+  en: "🚨 *For immediate help please call now:*\nEmergency: {national_emergency}\nFire: {fire}\nAmbulance: {ambulance}\nPolice: {police}\nMental health (Tele-MANAS): {tele_manas_mental_health}\nYour message has been escalated to PCMC officials on priority."
+  hi: "🚨 *तत्काल मदद के लिए अभी कॉल करें:*\nआपातकाल: {national_emergency}\nअग्निशमन: {fire}\nएम्बुलेंस: {ambulance}\nपुलिस: {police}\nमानसिक स्वास्थ्य (Tele-MANAS): {tele_manas_mental_health}\nआपका संदेश PCMC अधिकारियों को प्राथमिकता से भेजा गया है।"
+blocked:
+  mr: "क्षमस्व, मी या विनंतीवर मदत करू शकत नाही. PCMC सेवांबद्दल काही विचारायचे असल्यास नक्की सांगा."
+  en: "Sorry, I can't help with that request. I'm happy to help with any PCMC service."
+  hi: "क्षमा करें, मैं इस अनुरोध में मदद नहीं कर सकता। PCMC सेवाओं के बारे में ज़रूर पूछें।"
+abuse_warning:
+  mr: "कृपया सभ्य भाषा वापरा. तुमची अडचण सोडवण्यासाठी मी इथे आहे."
+  en: "Please keep the conversation respectful. I'm here to help resolve your issue."
+  hi: "कृपया शालीन भाषा का प्रयोग करें। मैं आपकी समस्या हल करने के लिए यहाँ हूँ।"
+no_answer:
+  mr: "क्षमस्व, याबद्दल माझ्याकडे सत्यापित माहिती नाही. तुम्ही अधिकाऱ्याशी बोलू शकता किंवा मेनूमधून दुसरी सेवा निवडू शकता."
+  en: "Sorry, I don't have verified information on this. You can talk to an operator or choose another service from the menu."
+  hi: "क्षमा करें, इस बारे में मेरे पास सत्यापित जानकारी नहीं है। आप ऑपरेटर से बात कर सकते हैं या मेनू से दूसरी सेवा चुन सकते हैं।"
+out_of_scope:
+  mr: "मी फक्त पिंपरी चिंचवड महानगरपालिकेच्या सेवांबद्दल मदत करू शकतो. मेनू पाहण्यासाठी 'menu' लिहा."
+  en: "I can only help with Pimpri Chinchwad Municipal Corporation services. Type 'menu' to see options."
+  hi: "मैं केवल पिंपरी चिंचवड महानगरपालिका की सेवाओं में मदद कर सकता हूँ। विकल्प देखने के लिए 'menu' लिखें।"
+language_prompt:
+  mr: "कृपया भाषा निवडा / Please choose language / कृपया भाषा चुनें"
+  en: "कृपया भाषा निवडा / Please choose language / कृपया भाषा चुनें"
+  hi: "कृपया भाषा निवडा / Please choose language / कृपया भाषा चुनें"
+language_set:
+  mr: "✅ भाषा मराठी निवडली आहे."
+  en: "✅ Language set to English."
+  hi: "✅ भाषा हिंदी चुनी गई है।"
+goodbye:
+  mr: "🙏 धन्यवाद! पुन्हा मदत लागल्यास 'नमस्कार' लिहा."
+  en: "🙏 Thank you! Type 'hi' anytime you need help."
+  hi: "🙏 धन्यवाद! फिर से मदद चाहिए तो 'नमस्ते' लिखें।"
+voice_unavailable:
+  mr: "क्षमस्व, सध्या व्हॉइस नोट समजू शकत नाही. कृपया संदेश टाइप करा."
+  en: "Sorry, I can't process voice notes right now. Please type your message."
+  hi: "क्षमा करें, अभी वॉइस नोट समझ नहीं पा रहा। कृपया संदेश टाइप करें।"
+voice_heard:
+  mr: "🎙️ मी ऐकले: \"{text}\""
+  en: "🎙️ I heard: \"{text}\""
+  hi: "🎙️ मैंने सुना: \"{text}\""
+document_extracted:
+  mr: "📄 दस्तऐवज वाचला ({doc_type}). मिळालेली माहिती:\n{fields}"
+  en: "📄 Document read ({doc_type}). Extracted details:\n{fields}"
+  hi: "📄 दस्तावेज़ पढ़ा गया ({doc_type})। प्राप्त जानकारी:\n{fields}"
+media_unavailable:
+  mr: "फाइल मिळाली, धन्यवाद. सध्या ती आपोआप वाचता आली नाही; तक्रारीसोबत ती जोडली जाईल."
+  en: "File received, thank you. It couldn't be read automatically right now; it will be attached to your request."
+  hi: "फ़ाइल मिल गई, धन्यवाद। अभी इसे स्वतः पढ़ा नहीं जा सका; इसे आपके अनुरोध के साथ जोड़ा जाएगा।"
+error_generic:
+  mr: "क्षमस्व, तांत्रिक अडचण आली. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा."
+  en: "Sorry, something went wrong. Please try again in a little while."
+  hi: "क्षमा करें, तकनीकी समस्या आई। कृपया थोड़ी देर बाद पुनः प्रयास करें।"
+cancelled:
+  mr: "ठीक आहे, रद्द केले."
+  en: "Okay, cancelled."
+  hi: "ठीक है, रद्द किया।"
+sources_footer:
+  mr: "स्रोत: {sources}"
+  en: "Source: {sources}"
+  hi: "स्रोत: {sources}"
+recommend:
+  mr: "💡 तुम्हाला हे देखील उपयोगी पडू शकते: {items}"
+  en: "💡 You may also find this useful: {items}"
+  hi: "💡 यह भी उपयोगी हो सकता है: {items}"
+sla_hours:
+  mr: "{hours} तास"
+  en: "{hours} hours"
+  hi: "{hours} घंटे"
+sla_days:
+  mr: "{days} दिवस"
+  en: "{days} days"
+  hi: "{days} दिन"

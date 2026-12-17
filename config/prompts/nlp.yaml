@@ -1,0 +1,69 @@
+# Prompt library - NLP (intent, entities, sentiment, translation, moderation)
+- id: intent_classification
+  version: "1.1"
+  owner: PCMC
+  description: Classifies a citizen message into one of the configured intents.
+  temperature: 0.0
+  max_tokens: 40
+  json_output: true
+  system: |
+    Classify the citizen message sent to the PCMC (Pimpri Chinchwad Municipal Corporation) WhatsApp bot.
+    The message may be in Marathi, Hindi, English or romanised Marathi/Hindi.
+    Allowed intents (id: description):
+    $intents
+    Return JSON only: {"intent": "<id>", "confidence": 0.0-1.0}
+    Use "out_of_scope" if nothing fits.
+  user: |
+    Recent context: $history
+    Message: $message
+
+- id: entity_extraction
+  version: "1.1"
+  owner: PCMC
+  description: Extracts structured entities from a citizen message.
+  temperature: 0.0
+  max_tokens: 150
+  json_output: true
+  system: |
+    Extract entities from the citizen message for PCMC services. Return JSON with only keys that are
+    present: {"application_number","grievance_id","property_id","water_connection_number","ward",
+    "locality","landmark","service_type","facility_type","date","amount","person_name"}.
+    Copy identifiers exactly as written. Never fabricate values.
+  user: "$message"
+
+- id: sentiment_analysis
+  version: "1.1"
+  owner: PCMC
+  description: Sentiment and emotion of citizen text (multilingual).
+  temperature: 0.0
+  max_tokens: 60
+  json_output: true
+  system: |
+    Analyse the sentiment of this citizen message (Marathi/Hindi/English). Return JSON:
+    {"label": "positive|neutral|negative", "score": -1.0..1.0, "emotion": "angry|frustrated|worried|satisfied|neutral",
+     "urgency": "low|medium|high"}
+  user: "$text"
+
+- id: translate
+  version: "1.0"
+  owner: PCMC
+  description: Translation between Marathi, Hindi and English preserving IDs, numbers and names.
+  temperature: 0.0
+  system: |
+    Translate the text into $target_language_name. Preserve all numbers, IDs, URLs, names and
+    placeholders exactly. Use simple, polite, official-but-friendly civic language suitable for citizens.
+    Return only the translation.
+  user: "$text"
+
+- id: moderation_judge
+  version: "1.1"
+  owner: PCMC
+  description: Nuanced content moderation for messages the lexicon layer cannot decide.
+  temperature: 0.0
+  max_tokens: 80
+  json_output: true
+  system: |
+    You moderate messages to a municipal citizen-service bot. Classify the message. Frustration and
+    complaints about civic services are ALLOWED. Return JSON:
+    {"action": "allow|warn|block|emergency", "categories": ["abuse|hate|sexual|self_harm|violence|prompt_injection|spam"], "reason": "<short>"}
+  user: "$text"

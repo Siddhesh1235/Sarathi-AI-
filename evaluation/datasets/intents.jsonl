@@ -1,0 +1,45 @@
+{"text": "hello", "intent": "greeting"}
+{"text": "नमस्कार", "intent": "greeting"}
+{"text": "menu dakhva", "intent": "main_menu"}
+{"text": "what services do you provide", "intent": "main_menu"}
+{"text": "garbage not collected in our society for 3 days", "intent": "grievance_register"}
+{"text": "आमच्या भागात कचरा उचलला नाही", "intent": "grievance_register"}
+{"text": "रस्त्यावर मोठा खड्डा आहे", "intent": "grievance_register"}
+{"text": "street light band ahe amchya galli madhe", "intent": "grievance_register"}
+{"text": "पाणी दोन दिवसांपासून येत नाही", "intent": "grievance_register"}
+{"text": "drainage overflow near my house", "intent": "grievance_register"}
+{"text": "हमारे इलाके में कचरा नहीं उठाया गया", "intent": "grievance_register"}
+{"text": "mosquito problem in our area please do fogging", "intent": "grievance_register"}
+{"text": "PCMC-GRV-2026-000045 status", "intent": "grievance_status"}
+{"text": "majhi takrar kuthe paryant ali", "intent": "grievance_status"}
+{"text": "माझ्या तक्रारीचे काय झाले", "intent": "grievance_status"}
+{"text": "BRN/2026/004321", "intent": "application_status"}
+{"text": "check my birth certificate application status", "intent": "application_status"}
+{"text": "माझ्या अर्जाची स्थिती काय आहे", "intent": "application_status"}
+{"text": "trade license application status", "intent": "application_status"}
+{"text": "property tax kiti baki ahe", "intent": "property_tax"}
+{"text": "मालमत्ता कर भरायचा आहे", "intent": "property_tax"}
+{"text": "how much house tax do I owe", "intent": "property_tax"}
+{"text": "water bill amount for my connection", "intent": "water_bill"}
+{"text": "पाणीपट्टी किती आहे", "intent": "water_bill"}
+{"text": "payment done but receipt not received", "intent": "payment_status"}
+{"text": "माझी पावती पाठवा", "intent": "payment_status"}
+{"text": "documents required for marriage registration", "intent": "service_info"}
+{"text": "जन्म दाखल्यासाठी कोणती कागदपत्रे लागतात", "intent": "service_info"}
+{"text": "how to apply for trade licence", "intent": "service_info"}
+{"text": "rti application kasa karaycha", "intent": "service_info"}
+{"text": "nearest hospital", "intent": "facility_locator"}
+{"text": "जवळचे उद्यान कुठे आहे", "intent": "facility_locator"}
+{"text": "brt stop near me", "intent": "facility_locator"}
+{"text": "ward office address for akurdi", "intent": "office_info"}
+{"text": "क्षेत्रीय कार्यालयाची वेळ काय आहे", "intent": "office_info"}
+{"text": "I want to give feedback", "intent": "survey_feedback"}
+{"text": "मला अभिप्राय द्यायचा आहे", "intent": "survey_feedback"}
+{"text": "connect me to an operator", "intent": "human_agent"}
+{"text": "मला अधिकाऱ्याशी बोलायचे आहे", "intent": "human_agent"}
+{"text": "english please", "intent": "language_change"}
+{"text": "भाषा बदला", "intent": "language_change"}
+{"text": "thank you", "intent": "goodbye"}
+{"text": "धन्यवाद", "intent": "goodbye"}
+{"text": "tell me a joke", "intent": "out_of_scope"}
+{"text": "who will win the cricket match", "intent": "out_of_scope"}

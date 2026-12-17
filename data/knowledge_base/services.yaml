@@ -1,0 +1,87 @@
+# SEED KNOWLEDGE BASE - status "sample".
+# Written as generic guidance for development/UAT. Every document MUST be reviewed, corrected
+# and approved by the owning PCMC department (Admin portal -> KB -> Approve) before go-live.
+# Production serves ONLY approved documents. Fees/timelines are deliberately omitted where they
+# depend on current PCMC notifications.
+- id: svc-birth-registration
+  title: Birth registration and birth certificate
+  doc_type: service
+  department: Birth & Death Registration
+  language: en
+  keywords: [जन्म दाखला, जन्म प्रमाणपत्र, janma dakhla, birth certificate, जन्म नोंदणी, janm praman patra]
+  content: |
+    Overview:
+    Births occurring within Pimpri Chinchwad Municipal Corporation limits are registered by PCMC under the Registration of Births and Deaths Act, 1969. A birth should be reported to the Registrar within 21 days of the event. For births in hospitals, the hospital reports the birth to the Registrar.
+
+    Documents generally required:
+    Birth report or discharge summary from the hospital. Identity proof of the parents. Address proof of the parents. Marriage certificate of the parents where applicable.
+
+    Delayed registration:
+    Births reported after 21 days can still be registered with a late fee as per rules. Registration after one year requires an order from the competent authority as provided under the Act.
+
+    How to get the certificate:
+    Apply online on the PCMC citizen services portal or at the Birth and Death Registration office. Track the application on Sarathi AI by sending your application number.
+
+- id: svc-death-registration
+  title: Death registration and death certificate
+  doc_type: service
+  department: Birth & Death Registration
+  language: en
+  keywords: [मृत्यू दाखला, मृत्यू प्रमाणपत्र, mrutyu dakhla, death certificate, मृत्यू नोंदणी]
+  content: |
+    Overview:
+    Deaths occurring within PCMC limits are registered by PCMC under the Registration of Births and Deaths Act, 1969. A death should be reported within 21 days. Deaths in hospitals are reported by the hospital.
+
+    Documents generally required:
+    Medical certificate of cause of death or hospital death report. Identity proof of the deceased. Identity proof of the applicant. Cremation or burial ground receipt where applicable.
+
+    How to get the certificate:
+    Apply online on the PCMC citizen services portal or at the registration office. Track the application on Sarathi AI with your application number.
+
+- id: svc-marriage-registration
+  title: Marriage registration certificate
+  doc_type: service
+  department: Birth & Death Registration
+  language: en
+  keywords: [विवाह नोंदणी, विवाह प्रमाणपत्र, lagna nondani, marriage certificate, vivah praman patra]
+  content: |
+    Overview:
+    Marriages solemnised within PCMC limits can be registered with the Marriage Registrar of PCMC under the Maharashtra Regulation of Marriage Bureaus and Registration of Marriages Act, 1998.
+
+    Documents generally required:
+    Filled application form signed by bride and groom. Age proof of bride and groom. Address proof. Photographs of the couple. Proof of marriage such as invitation card or photographs. Witnesses with identity proof.
+
+    Process:
+    Submit the application online or at the ward office, then appear before the Marriage Registrar with witnesses on the given date. Track the application on Sarathi AI with your application number.
+
+- id: svc-trade-licence
+  title: Trade licence (business licence)
+  doc_type: service
+  department: Licence Department
+  language: en
+  keywords: [व्यवसाय परवाना, trade licence, trade license, vyavsay parvana, दुकान परवाना, shop licence]
+  content: |
+    Overview:
+    Businesses operating within PCMC limits that fall under the notified categories require a trade licence from PCMC.
+
+    Documents generally required:
+    Identity proof of the owner. Proof of business premises such as property tax receipt, rent agreement or ownership document. Photographs. No objection certificates applicable to the trade, for example fire NOC for certain businesses.
+
+    Renewal:
+    The licence must be renewed before expiry. Track new or renewal applications on Sarathi AI with your application number.
+
+- id: svc-hawker-hoarding
+  title: Hawker licence and hoarding permission
+  doc_type: service
+  department: Anti-Encroachment / Licence Department
+  language: en
+  keywords: [फेरीवाला परवाना, hawker licence, होर्डिंग परवानगी, hoarding permission, jahirat falak]
+  content: |
+    Hawker licence:
+    Street vendors are registered and issued certificates of vending as per the Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014 and the PCMC town vending scheme.
+
+    Hoarding permission:
+    Display of hoardings and advertisement boards within PCMC limits requires prior permission from PCMC. Unauthorised hoardings can be reported as a complaint on Sarathi AI.
+
+    Tracking:
+    Send your application number to Sarathi AI to know the status.

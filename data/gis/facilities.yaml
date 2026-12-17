@@ -1,0 +1,16 @@
+# Facility registry (RFP 5.4.4 A - gardens, schools, BRT, hospitals ...).
+# SAMPLE DATA: names are indicative and coordinates APPROXIMATE. Replace via the PCMC GIS /
+# asset register integration before go-live. Contact numbers intentionally left blank until
+# verified by the respective department.
+facilities:
+  - {id: H001, name: "YCM Hospital (Yashwantrao Chavan Memorial)", type: hospital, lat: 18.6229, lon: 73.8106, address: "Sant Tukaram Nagar, Pimpri", ward: Chinchwad, timings: "24x7 emergency"}
+  - {id: H002, name: "PCMC Hospital, Thergaon", type: hospital, lat: 18.6111, lon: 73.7700, address: "Thergaon", ward: Thergaon, timings: "OPD 9:00-16:00"}
+  - {id: H003, name: "PCMC Hospital, Bhosari", type: hospital, lat: 18.6380, lon: 73.8480, address: "Bhosari", ward: Bhosari, timings: "OPD 9:00-16:00"}
+  - {id: G001, name: "Bhakti Shakti Garden, Nigdi", type: garden, lat: 18.6640, lon: 73.7710, address: "Bhakti Shakti Chowk, Nigdi", ward: Nigdi, timings: "6:00-10:00, 16:00-20:00"}
+  - {id: G002, name: "Durga Tekdi Park, Nigdi", type: garden, lat: 18.6600, lon: 73.7790, address: "Nigdi Pradhikaran", ward: Nigdi, timings: "6:00-10:00, 16:00-20:00"}
+  - {id: G003, name: "Science Park, Chinchwad", type: garden, lat: 18.6370, lon: 73.8030, address: "Chinchwad", ward: Chinchwad, timings: "10:00-17:30"}
+  - {id: S001, name: "PCMC Primary School, Akurdi", type: school, lat: 18.6480, lon: 73.7720, address: "Akurdi", ward: Nigdi}
+  - {id: S002, name: "PCMC Primary School, Sangvi", type: school, lat: 18.5900, lon: 73.8200, address: "Sangvi", ward: Sangvi}
+  - {id: B001, name: "BRT Stop - Nashik Phata", type: brt, lat: 18.6060, lon: 73.8320, address: "Nashik Phata", ward: Sangvi}
+  - {id: B002, name: "BRT Stop - Kalewadi Phata", type: brt, lat: 18.6020, lon: 73.7810, address: "Kalewadi Phata", ward: Thergaon}
+  - {id: P001, name: "PCMC Swimming Pool, Pimpri", type: swimming_pool, lat: 18.6290, lon: 73.8000, address: "Pimpri", ward: Chinchwad}

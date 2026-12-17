@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "name": "pcmc_zones_illustrative",
+  "_notice": "ILLUSTRATIVE boundaries for development/UAT only. Replace with the official PCMC GIS ward layer (same property names) during integration with the PCMC GIS platform (RFP 5.4.13).",
+  "features": [
+    {"type": "Feature", "properties": {"ward": "Chikhli", "zone": "Zone F", "ward_office": "F Ward Office", "aliases": ["Chikhli", "Talawade", "Kudalwadi", "चिखली"]},
+     "geometry": {"type": "Polygon", "coordinates": [[[73.74, 18.64], [73.77, 18.64], [73.77, 18.70], [73.74, 18.70], [73.74, 18.64]]]}},
+    {"type": "Feature", "properties": {"ward": "Nigdi", "zone": "Zone A", "ward_office": "A Ward Office", "aliases": ["Nigdi", "Akurdi", "Pradhikaran", "निगडी", "आकुर्डी"]},
+     "geometry": {"type": "Polygon", "coordinates": [[[73.77, 18.64], [73.80, 18.64], [73.80, 18.70], [73.77, 18.70], [73.77, 18.64]]]}},
+    {"type": "Feature", "properties": {"ward": "Nehrunagar", "zone": "Zone C", "ward_office": "C Ward Office", "aliases": ["Nehrunagar", "Indrayani Nagar", "नेहरूनगर"]},
+     "geometry": {"type": "Polygon", "coordinates": [[[73.80, 18.64], [73.83, 18.64], [73.83, 18.70], [73.80, 18.70], [73.80, 18.64]]]}},
+    {"type": "Feature", "properties": {"ward": "Bhosari", "zone": "Zone E", "ward_office": "E Ward Office", "aliases": ["Bhosari", "Moshi", "Dighi", "भोसरी", "मोशी"]},
+     "geometry": {"type": "Polygon", "coordinates": [[[73.83, 18.64], [73.86, 18.64], [73.86, 18.70], [73.83, 18.70], [73.83, 18.64]]]}},
+    {"type": "Feature", "properties": {"ward": "Wakad", "zone": "Zone D", "ward_office": "D Ward Office", "aliases": ["Wakad", "Ravet", "Punawale", "Tathawade", "वाकड", "रावेत"]},
+     "geometry": {"type": "Polygon", "coordinates": [[[73.74, 18.58], [73.77, 18.58], [73.77, 18.64], [73.74, 18.64], [73.74, 18.58]]]}},
+    {"type": "Feature", "properties": {"ward": "Thergaon", "zone": "Zone G", "ward_office": "G Ward Office", "aliases": ["Thergaon", "Rahatani", "थेरगाव", "रहाटणी"]},
+     "geometry": {"type": "Polygon", "coordinates": [[[73.77, 18.58], [73.80, 18.58], [73.80, 18.64], [73.77, 18.64], [73.77, 18.58]]]}},
+    {"type": "Feature", "properties": {"ward": "Chinchwad", "zone": "Zone B", "ward_office": "B Ward Office", "aliases": ["Chinchwad", "Pimpri", "Chinchwadgaon", "चिंचवड", "पिंपरी"]},
+     "geometry": {"type": "Polygon", "coordinates": [[[73.80, 18.58], [73.83, 18.58], [73.83, 18.64], [73.80, 18.64], [73.80, 18.58]]]}},
+    {"type": "Feature", "properties": {"ward": "Sangvi", "zone": "Zone H", "ward_office": "H Ward Office", "aliases": ["Sangvi", "Kasarwadi", "Dapodi", "Pimple Gurav", "सांगवी", "दापोडी"]},
+     "geometry": {"type": "Polygon", "coordinates": [[[73.83, 18.58], [73.86, 18.58], [73.86, 18.64], [73.83, 18.64], [73.83, 18.58]]]}}
+  ]
+}

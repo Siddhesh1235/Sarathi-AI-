@@ -1,0 +1,36 @@
+# Document AI schemas (RFP 5.4.10). Add a type here to support a new upload - no code change.
+# `sensitive` fields are masked before storage; Aadhaar is stored as last 4 digits only.
+document_types:
+  aadhaar:
+    label: "Aadhaar card"
+    fields: [name, date_of_birth, gender, aadhaar_last4, address, pincode]
+    required: [name, aadhaar_last4]
+    sensitive: [aadhaar_last4, address]
+  property_tax_bill:
+    label: "Property tax bill / demand notice"
+    fields: [property_id, owner_name, address, ward, financial_year, amount_due, due_date]
+    required: [property_id]
+  water_bill:
+    label: "Water bill"
+    fields: [connection_number, consumer_name, billing_period, amount_due, due_date]
+    required: [connection_number]
+  birth_certificate:
+    label: "Birth certificate"
+    fields: [child_name, date_of_birth, place_of_birth, mother_name, father_name, registration_number, registration_date]
+    required: [child_name, date_of_birth, registration_number]
+  death_certificate:
+    label: "Death certificate"
+    fields: [deceased_name, date_of_death, place_of_death, registration_number, registration_date]
+    required: [deceased_name, date_of_death]
+  address_proof:
+    label: "Address proof (electricity bill / rent agreement)"
+    fields: [name, address, pincode, document_date, issuer]
+    required: [name, address]
+  payment_receipt:
+    label: "Payment receipt"
+    fields: [transaction_id, amount, payment_date, bill_type, reference_number]
+    required: [transaction_id, amount]
+  generic:
+    label: "Other document"
+    fields: [title, issuer, date, reference_number, names_mentioned]
+    required: []

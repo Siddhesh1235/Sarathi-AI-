@@ -1,0 +1,77 @@
+# Intent taxonomy for Sarathi AI (RFP 5.4.4 - 5.4.7).
+# keywords: strong lexical cues (any language/script). examples: few-shot utterances used for
+# semantic similarity (embeddings). Extend this file to onboard new services - no code change needed.
+intents:
+  greeting:
+    description: Citizen greets or starts a conversation
+    keywords: [hi, hello, hey, namaskar, namaste, नमस्कार, नमस्ते, hii, start, सुरू]
+    examples: ["hello", "namaskar", "नमस्कार", "hi sarathi"]
+  main_menu:
+    description: Citizen asks for menu / list of services / help
+    keywords: [menu, मेनू, services, सेवा, help, मदत, madat, options, यादी]
+    examples: ["show menu", "what services do you provide", "मला सेवा यादी दाखवा", "seva konatya ahet"]
+  service_info:
+    description: Information about a municipal service - process, required documents, fees, timelines, RTS
+    keywords: [documents, कागदपत्रे, kagadpatra, process, प्रक्रिया, how to apply, अर्ज कसा, fees, शुल्क, rts,
+               "right to services", "लोकसेवा हक्क", eligibility, पात्रता, scheme, योजना, yojana, rti, "माहितीचा अधिकार"]
+    examples: ["what documents are needed for birth certificate", "जन्म दाखल्यासाठी कोणती कागदपत्रे लागतात",
+               "how to apply for trade license", "trade license sathi kay lagta", "rti application kasa karaycha",
+               "eligibility for scholarship scheme", "मालमत्ता हस्तांतरण प्रक्रिया काय आहे"]
+  facility_locator:
+    description: Find location/details of a facility - garden, school, hospital, BRT stop, swimming pool, crematorium
+    keywords: [garden, उद्यान, बाग, hospital, रुग्णालय, दवाखाना, school, शाळा, brt, "bus stop", pool, "जलतरण",
+               crematorium, स्मशानभूमी, nearest, जवळ, javal, kuthe, कुठे]
+    examples: ["nearest garden", "जवळचे रुग्णालय कुठे आहे", "brt stop near me", "pcmc school in nigdi"]
+  application_status:
+    description: Track status of an application or certificate (birth, death, marriage, property, trade, hoarding, hawker)
+    keywords: [status, स्थिती, sthiti, track, application, अर्ज, certificate, दाखला, dakhla, प्रमाणपत्र, "kuthe paryant"]
+    examples: ["check my birth certificate status", "माझ्या अर्जाची स्थिती काय आहे", "application status BRN/2026/001234",
+               "trade license application status", "marriage certificate kadhi milel"]
+  grievance_register:
+    description: Citizen wants to lodge a complaint about a civic problem
+    keywords: [complaint, तक्रार, takrar, शिकायत, problem, समस्या, issue, garbage, कचरा, kachra, pothole, खड्डा,
+               leakage, गळती, "no water", "पाणी नाही", "street light", पथदिवा, drainage, गटार, "dead animal",
+               mosquito, डास, encroachment, अतिक्रमण, "tree fall", "झाड पडले"]
+    examples: ["i want to register a complaint", "आमच्या भागात कचरा उचलला नाही", "road var khadda ahe",
+               "street light not working since 3 days", "पाणी दोन दिवसांपासून येत नाही", "drainage overflow in my lane"]
+  grievance_status:
+    description: Status of an already registered complaint
+    keywords: ["complaint status", "तक्रारीची स्थिती", "takrar sthiti", "grv", "pcmc-grv", "complaint number"]
+    examples: ["status of complaint PCMC-GRV-2026-000123", "माझ्या तक्रारीचे काय झाले", "majhi takrar kuthe paryant ali"]
+  property_tax:
+    description: Property tax dues, bill, demand notice or payment
+    keywords: ["property tax", मालमत्ता कर, "malmatta kar", "house tax", घरपट्टी, gharpatti, "demand notice", "tax bill"]
+    examples: ["what is my property tax due", "मालमत्ता कर किती बाकी आहे", "pay property tax", "demand notice download"]
+  water_bill:
+    description: Water bill dues, consumer/connection number, payment
+    keywords: ["water bill", पाणीपट्टी, panipatti, "water tax", "पाणी बिल", "pani bill", "water connection"]
+    examples: ["water bill amount", "पाणीपट्टी भरायची आहे", "my water bill for connection 12345"]
+  payment_status:
+    description: Status/receipt/history of a payment made to PCMC
+    keywords: [receipt, पावती, pavti, "payment status", "transaction", "paid but", "पैसे कापले", refund, "payment history"]
+    examples: ["payment done but receipt not received", "माझी पावती पाठवा", "transaction history"]
+  office_info:
+    description: Ward office, officer contact, working hours, department information
+    keywords: ["ward office", "क्षेत्रीय कार्यालय", "prabhag", प्रभाग, officer, अधिकारी, "contact number", संपर्क,
+               "working hours", "office time", वेळ, department, विभाग]
+    examples: ["ward office address for akurdi", "क्षेत्रीय कार्यालयाची वेळ काय आहे", "contact of health department"]
+  survey_feedback:
+    description: Citizen wants to give feedback/rating or take a survey
+    keywords: [feedback, अभिप्राय, abhipray, survey, सर्वेक्षण, rating, suggestion, सूचना]
+    examples: ["i want to give feedback", "मला अभिप्राय द्यायचा आहे", "suggestion for pcmc"]
+  human_agent:
+    description: Citizen explicitly asks for a human operator
+    keywords: [human, operator, agent, "talk to person", "call me", अधिकाऱ्याशी बोलायचे, "manus", माणूस, "customer care"]
+    examples: ["connect me to a person", "मला अधिकाऱ्याशी बोलायचे आहे", "operator shi bolaycha ahe"]
+  language_change:
+    description: Citizen wants to change language
+    keywords: [language, भाषा, bhasha, marathi, मराठी, english, इंग्रजी, hindi, हिंदी]
+    examples: ["change language", "भाषा बदला", "english please", "मराठीत बोला"]
+  goodbye:
+    description: Citizen ends conversation or thanks
+    keywords: [bye, thanks, "thank you", धन्यवाद, dhanyawad, thx, ok bye, बाय]
+    examples: ["thank you", "धन्यवाद", "bye"]
+  out_of_scope:
+    description: Unrelated to PCMC civic services
+    keywords: []
+    examples: ["tell me a joke", "who will win the cricket match", "write my homework"]

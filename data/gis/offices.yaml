@@ -1,0 +1,26 @@
+# Office information (RFP 5.4.4 C). SAMPLE - verify addresses, timings and contacts with PCMC
+# General Administration before go-live. Blank values are rendered as "to be updated".
+headquarters:
+  name: "PCMC Main Administrative Building"
+  address: "Mumbai-Pune Highway, Pimpri, Pune 411018"
+  working_hours: "Mon-Fri 9:45 - 18:15 (verify)"
+  phone: ""
+  website: "https://www.pcmcindia.gov.in"
+ward_offices:
+  "A Ward Office": {area: "Nigdi / Akurdi / Pradhikaran", address: "", phone: "", working_hours: ""}
+  "B Ward Office": {area: "Chinchwad / Pimpri", address: "", phone: "", working_hours: ""}
+  "C Ward Office": {area: "Nehrunagar / Indrayani Nagar", address: "", phone: "", working_hours: ""}
+  "D Ward Office": {area: "Wakad / Ravet / Punawale", address: "", phone: "", working_hours: ""}
+  "E Ward Office": {area: "Bhosari / Moshi / Dighi", address: "", phone: "", working_hours: ""}
+  "F Ward Office": {area: "Chikhli / Talawade", address: "", phone: "", working_hours: ""}
+  "G Ward Office": {area: "Thergaon / Rahatani", address: "", phone: "", working_hours: ""}
+  "H Ward Office": {area: "Sangvi / Kasarwadi / Dapodi", address: "", phone: "", working_hours: ""}
+departments:
+  "Water Supply": {head: "", phone: "", email: ""}
+  "Health & Sanitation (Solid Waste Management)": {head: "", phone: "", email: ""}
+  "Property Tax (Tax Assessment & Collection)": {head: "", phone: "", email: ""}
+  "Drainage": {head: "", phone: "", email: ""}
+  "Electrical": {head: "", phone: "", email: ""}
+  "Civil / Roads": {head: "", phone: "", email: ""}
+  "Garden": {head: "", phone: "", email: ""}
+  "Birth & Death Registration": {head: "", phone: "", email: ""}

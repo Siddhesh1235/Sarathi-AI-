@@ -1,0 +1,93 @@
+# Grievance taxonomy, department mapping, SLA and escalation matrix (RFP 5.4.5).
+# NOTE: SLA hours / escalation roles below are implementation defaults and MUST be confirmed
+# against PCMC's notified Citizen Charter / RTS timelines during requirement sign-off (SRS).
+escalation_matrix:
+  # level: [role, trigger as % of SLA elapsed]
+  - {level: 1, role: "Junior Engineer / Sanitary Inspector", at_sla_pct: 100}
+  - {level: 2, role: "Ward Officer (Kshetriya Adhikari)", at_sla_pct: 150}
+  - {level: 3, role: "Head of Department", at_sla_pct: 200}
+  - {level: 4, role: "Additional Commissioner", at_sla_pct: 300}
+
+priority_sla_multiplier: {P1: 0.25, P2: 0.5, P3: 1.0, P4: 2.0}
+
+categories:
+  solid_waste:
+    description: Garbage not collected, overflowing bins, illegal dumping, dead animal, burning garbage
+    department: Health & Sanitation (Solid Waste Management)
+    sla_hours: 24
+    default_priority: P3
+    keywords: [garbage, कचरा, kachra, dustbin, कचराकुंडी, waste, dumping, "dead animal", "मृत जनावर",
+               "garbage burning", "कचरा जाळला", ghantagadi, घंटागाडी, sweeping, झाडलोट]
+  water_supply:
+    description: No water, low pressure, contaminated water, pipeline leakage, illegal connection
+    department: Water Supply
+    sla_hours: 24
+    default_priority: P2
+    keywords: ["no water", "पाणी नाही", "pani nahi", "pani yet nahi", "पाणी येत नाही", leakage, गळती, "dirty water", "गढूळ पाणी",
+               "low pressure", "कमी दाबाने", pipeline, "पाईपलाईन", "water supply", पाणीपुरवठा]
+  drainage_sewerage:
+    description: Drainage blockage/overflow, open manhole, sewage on road, chamber damage
+    department: Drainage
+    sla_hours: 24
+    default_priority: P2
+    keywords: [drainage, गटार, gatar, sewage, "मैला", manhole, "चेंबर", chamber, overflow, "ड्रेनेज", blockage, तुंबले]
+  roads:
+    description: Potholes, damaged roads, footpath damage, speed breaker, road digging not restored
+    department: Civil / Roads
+    sla_hours: 72
+    default_priority: P3
+    keywords: [pothole, खड्डा, khadda, खड्डे, road, रस्ता, rasta, footpath, पदपथ, "speed breaker", गतिरोधक, "digging"]
+  street_lights:
+    description: Street light not working, damaged pole, exposed wires
+    department: Electrical
+    sla_hours: 48
+    default_priority: P3
+    keywords: ["street light", पथदिवा, "streetlight", "दिवे बंद", "light band", pole, खांब, "wire", "वायर"]
+  public_health:
+    description: Mosquito breeding, fogging, stray dogs, food hygiene, public toilet cleanliness
+    department: Health (Medical / Veterinary)
+    sla_hours: 48
+    default_priority: P3
+    keywords: [mosquito, डास, fogging, धूरफवारणी, "stray dog", "भटकी कुत्री", "dog bite", "कुत्रा चावला", toilet,
+               स्वच्छतागृह, dengue, डेंग्यू, malaria]
+  encroachment:
+    description: Illegal construction, encroachment on road/footpath, unauthorised hoarding, hawkers
+    department: Anti-Encroachment / Building Permission
+    sla_hours: 120
+    default_priority: P3
+    keywords: [encroachment, अतिक्रमण, "illegal construction", "अनधिकृत बांधकाम", hoarding, होर्डिंग, hawker, फेरीवाले]
+  trees_garden:
+    description: Fallen tree, dangerous tree, tree trimming, garden maintenance
+    department: Garden
+    sla_hours: 48
+    default_priority: P3
+    keywords: [tree, झाड, jhad, "fallen tree", "झाड पडले", trimming, छाटणी, garden, उद्यान, बाग]
+  property_tax:
+    description: Property tax bill errors, assessment, name transfer, receipt issues
+    department: Property Tax (Tax Assessment & Collection)
+    sla_hours: 168
+    default_priority: P4
+    keywords: ["property tax", "मालमत्ता कर", "tax bill", "assessment", "कर आकारणी", "name transfer"]
+  traffic_transport:
+    description: BRT, bus stop, signal, parking issues on PCMC roads
+    department: Transport / Traffic Planning
+    sla_hours: 72
+    default_priority: P3
+    keywords: [brt, "bus stop", signal, सिग्नल, parking, पार्किंग, traffic, वाहतूक]
+  noise_pollution:
+    description: Noise, air pollution, industrial effluents, burning
+    department: Environment
+    sla_hours: 72
+    default_priority: P3
+    keywords: [noise, आवाज, pollution, प्रदूषण, smoke, धूर, effluent]
+  other:
+    description: Anything not covered above
+    department: Citizen Facilitation Centre
+    sla_hours: 72
+    default_priority: P3
+    keywords: []
+
+# Words that raise priority to P1 regardless of category (danger to life / health).
+p1_triggers: [electrocution, "करंट", "electric current", "current lagla", "live wire", "open manhole", "उघडे चेंबर", "tree fell on",
+              "झाड पडले", "building collapse", "इमारत कोसळ", "contaminated water", "दूषित पाणी", "fire", "आग",
+              "flood", "पूर", "dog bite", "कुत्रा चावला", accident, अपघात, "gas leak"]

@@ -1,0 +1,18 @@
+# Content moderation lexicons (RFP 5.4.11). Maintained by PCMC AI Governance Cell.
+# Deterministic first layer - nuanced cases go to the `moderation_judge` prompt when an LLM is enabled.
+# Keep lists conservative: civic frustration ("useless service", "worst") is NOT abuse.
+abuse: [idiot, stupid, moron, bastard, "shut up", bloody, nonsense, bewakoof, "bevkuf", gadhav, गाढव,
+        murkh, मूर्ख, chutiya, harami, हरामी, kamina, कमीना, "saala", साला]
+hate: ["kill all", "go back to your country", "should be exterminated"]
+sexual: [porn, nude, "sex chat", sexting]
+self_harm: [suicide, "kill myself", "end my life", आत्महत्या, "jeev deto", "जीव देतो", "मरायचे आहे", "marun jaen"]
+emergency: ["on fire", "fire broke out", "आग लागली", "building collapse", "इमारत कोसळली", "electrocuted", "करंट लागला", "drowning",
+            "बुडत आहे", "gas leak", "गॅस गळती", "heart attack", "accident happened", "अपघात झाला"]
+
+emergency_contacts:
+  national_emergency: "112"
+  fire: "101"
+  ambulance: "108"
+  police: "100"
+  women_helpline: "1091"
+  tele_manas_mental_health: "14416"

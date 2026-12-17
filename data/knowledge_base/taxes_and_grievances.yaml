@@ -1,0 +1,111 @@
+# SEED KNOWLEDGE BASE - status "sample" (see services.yaml header).
+- id: faq-property-tax
+  title: Property tax - dues, payment and corrections
+  doc_type: faq
+  department: Property Tax (Tax Assessment & Collection)
+  language: en
+  keywords: [मालमत्ता कर, malmatta kar, घरपट्टी, gharpatti, property tax, house tax, कर भरणा]
+  content: |
+    How do I check my property tax dues?
+    Send your Property ID to Sarathi AI, or choose Property tax from the menu. The Property ID is printed on your property tax bill.
+
+    How can I pay property tax?
+    Sarathi AI sends a secure, time-limited payment link. You can also pay on the official PCMC website or at PCMC Citizen Facilitation Centres. A digital receipt is sent after successful payment.
+
+    The amount or name on my bill is wrong. What should I do?
+    Corrections in assessment, owner name or address need an application to the Property Tax department with supporting documents. You can also register a complaint under the property tax category on Sarathi AI.
+
+    Safety tip:
+    PCMC never asks for your OTP, card PIN or password on WhatsApp or phone.
+
+- id: faq-water-bill
+  title: Water bill and water connection
+  doc_type: faq
+  department: Water Supply
+  language: en
+  keywords: [पाणीपट्टी, panipatti, पाणी बिल, water bill, नळ जोडणी, water connection, pani bill]
+  content: |
+    How do I check my water bill?
+    Send your water connection or consumer number to Sarathi AI, or choose Water bill from the menu.
+
+    How do I pay the water bill?
+    Use the secure payment link sent by Sarathi AI, the official PCMC website, or a Citizen Facilitation Centre.
+
+    New water connection:
+    Apply to the Water Supply department with property documents and the property tax receipt. Track the application on Sarathi AI with the application number.
+
+    No water or low pressure?
+    Register a complaint under Water supply on Sarathi AI and share your location for faster action.
+
+- id: help-grievance-process
+  title: How complaints (grievances) are handled
+  doc_type: help
+  department: Citizen Facilitation Centre
+  language: en
+  keywords: [तक्रार, takrar, complaint process, तक्रार निवारण, grievance, शिकायत]
+  content: |
+    Registering a complaint:
+    Describe the problem by text or voice note, share the location and optionally a photo. Sarathi AI identifies the category, the responsible department and the ward automatically and gives you a complaint ID.
+
+    Resolution timeline:
+    Each category has a service level timeline. Urgent safety issues such as open manholes, fallen trees, live wires or contaminated water are given the highest priority.
+
+    Escalation:
+    If a complaint is not resolved within its timeline it is escalated automatically to higher officers, level by level.
+
+    Tracking and feedback:
+    Send your complaint ID to know the status. You will receive updates on WhatsApp and a short satisfaction survey after resolution.
+
+    Duplicate complaints:
+    If the same problem at the same place is already registered, your complaint is linked to it, which increases its priority.
+
+- id: info-rts-rti
+  title: Right to Services (RTS) and Right to Information (RTI)
+  doc_type: policy
+  department: General Administration
+  language: en
+  keywords: [लोकसेवा हक्क, rts, right to services, माहितीचा अधिकार, rti, mahiticha adhikar, सेवा हमी]
+  content: |
+    Right to Services:
+    Under the Maharashtra Right to Public Services Act, 2015, notified public services must be delivered within the notified time limit. If a service is not delivered in time, the citizen can file an appeal with the designated appellate authority.
+
+    Right to Information:
+    Under the Right to Information Act, 2005, any citizen can request information from PCMC by applying to the Public Information Officer of the concerned department. The Public Information Officer must reply within 30 days. First appeal lies with the First Appellate Authority of the department.
+
+    Tracking:
+    RTS applications can be tracked on Sarathi AI with the application number.
+
+- id: help-sarathi
+  title: About Sarathi AI, languages and privacy
+  doc_type: help
+  department: IT Department
+  language: en
+  keywords: [सारथी, sarathi, मदत, help, भाषा, language, privacy, गोपनीयता]
+  content: |
+    What is Sarathi AI?
+    Sarathi AI is the official WhatsApp assistant of Pimpri Chinchwad Municipal Corporation, available 24x7 for service information, application tracking, complaints, bill payments, facilities, office information and feedback.
+
+    Languages:
+    You can talk in Marathi, English or Hindi, by text or voice note. Type "language" to change the language anytime.
+
+    Privacy:
+    Your data is processed by PCMC in accordance with the Digital Personal Data Protection Act, 2023. Personal identifiers are masked before any AI processing, and Aadhaar numbers are never stored in full.
+
+    Talking to a person:
+    Type "operator" or choose "Talk to an operator" from the menu at any time.
+
+- id: svc-birth-registration-mr
+  title: जन्म नोंदणी व जन्म दाखला
+  doc_type: service
+  department: Birth & Death Registration
+  language: mr
+  keywords: [birth certificate, janma dakhla, जन्म प्रमाणपत्र]
+  content: |
+    माहिती:
+    पिंपरी चिंचवड महानगरपालिका हद्दीत झालेल्या जन्माची नोंदणी जन्म व मृत्यू नोंदणी अधिनियम, 1969 नुसार महानगरपालिकेकडे केली जाते. जन्माची नोंद 21 दिवसांच्या आत करणे आवश्यक आहे. रुग्णालयात झालेल्या जन्माची माहिती रुग्णालयाकडून दिली जाते.
+
+    आवश्यक कागदपत्रे:
+    रुग्णालयाचा जन्म अहवाल किंवा डिस्चार्ज सारांश. आई-वडिलांचा ओळखीचा पुरावा. पत्त्याचा पुरावा.
+
+    दाखला कसा मिळवायचा:
+    PCMC च्या ऑनलाइन नागरिक सेवा पोर्टलवर किंवा जन्म-मृत्यू नोंदणी कार्यालयात अर्ज करा. अर्ज क्रमांक पाठवून सारथी AI वर स्थिती पहा.
